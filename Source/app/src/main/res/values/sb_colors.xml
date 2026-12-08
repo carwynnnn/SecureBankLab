@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sb_green">#0B7A5A</color>
+    <color name="sb_green_dark">#085C44</color>
+    <color name="sb_bg">#F4F7F6</color>
+    <color name="sb_card">#FFFFFF</color>
+    <color name="sb_text">#1B2B27</color>
+    <color name="sb_muted">#6B7B76</color>
+    <color name="sb_border">#D5DEDB</color>
+    <color name="sb_red">#C0392B</color>
+    <color name="sb_red_bg">#FDECEA</color>
+</resources>
