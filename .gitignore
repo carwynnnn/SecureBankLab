@@ -1,0 +1,31 @@
+# --- Android Studio & Gradle (tránh nặng và lỗi đường dẫn ổ đĩa) ---
+*.iml
+.gradle/
+**/build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# --- Python & Flask Backend ---
+**/venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3-journal
+
+# --- Keystore & file tạm cá nhân ---
+Keys/*.jks
+Keys/*.keystore
+Decoded/
+.DS_Store
+Thumbs.db
+
+Source/gradle/
+**/gradle/caches/
+Source/.gradle/
+Source/app/build/
+Source/build/
