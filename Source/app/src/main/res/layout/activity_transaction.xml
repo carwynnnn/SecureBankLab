@@ -1,121 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/sb_bg"
-    android:fitsSystemWindows="true">
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SECUREBANK LAB"
-            android:textColor="@color/sb_green"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:background="@drawable/bg_header"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="72dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Giao dịch mô phỏng"
-            android:textColor="@color/sb_text"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_circle_glass"
+                    android:gravity="center"
+                    android:text="←"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="42dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Chuyển tiền"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Giao dịch mô phỏng · SecureBank Lab"
+                android:textColor="#CCFFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="-48dp"
+            android:layout_marginEnd="20dp"
             android:background="@drawable/bg_card"
+            android:elevation="6dp"
             android:orientation="vertical"
             android:padding="20dp">
 
+            <TextView style="@style/SbLabel" android:text="Từ tài khoản" />
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tài khoản mẫu"
-                android:textColor="@color/sb_muted"
-                android:textSize="13sp" />
+                android:id="@+id/tvFrom"
+                style="@style/SbField"
+                android:text="Tài khoản thanh toán" />
 
+            <TextView
+                style="@style/SbLabel"
+                android:layout_marginTop="14dp"
+                android:text="Đến tài khoản mẫu" />
             <TextView
                 android:id="@+id/tvAccount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="LAB-002"
-                android:textColor="@color/sb_text"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                style="@style/SbField"
+                android:text="LAB-002" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Số tiền mẫu"
-                android:textColor="@color/sb_muted"
-                android:textSize="13sp" />
-
+                style="@style/SbLabel"
+                android:layout_marginTop="18dp"
+                android:text="Số tiền mẫu" />
             <TextView
                 android:id="@+id/tvAmount"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="0 đ"
-                android:textColor="@color/sb_text"
-                android:textSize="18sp"
+                android:textColor="@color/sb_green"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:background="@color/sb_border" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/SbLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="Phí mô phỏng" />
+                <TextView
+                    android:id="@+id/tvFee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/sb_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+                <TextView
+                    style="@style/SbLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="Tổng thanh toán" />
+                <TextView
+                    android:id="@+id/tvTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/sb_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCheck"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_btn_primary"
+                android:text="KIỂM TRA GIAO DỊCH"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Phí mô phỏng"
-                android:textColor="@color/sb_muted"
-                android:textSize="13sp" />
-
-            <TextView
-                android:id="@+id/tvFee"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0 đ"
-                android:textColor="@color/sb_text"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:gravity="center"
+                android:padding="12dp"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnCheck"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_btn_primary"
-            android:text="KIỂM TRA GIAO DỊCH"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold" />
-
         <TextView
-            android:id="@+id/tvResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_margin="20dp"
             android:gravity="center"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnBack"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_btn_outline"
-            android:text="QUAY LẠI"
-            android:textColor="@color/sb_green"
-            android:textSize="13sp" />
-
+            android:text="Mô phỏng logic nghiệp vụ, không thực hiện giao dịch thật."
+            android:textColor="@color/sb_muted"
+            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

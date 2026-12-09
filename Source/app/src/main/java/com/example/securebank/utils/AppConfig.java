@@ -13,4 +13,9 @@ public class AppConfig {
     public static String formatVnd(long value) {
         return String.format(Locale.US, "%,d", value).replace(',', '.') + " đ";
     }
+
+    /** 500000 -> "+500.000 đ", -500000 -> "-500.000 đ" */
+    public static String formatSigned(long value) {
+        return (value >= 0 ? "+" : "-") + formatVnd(Math.abs(value));
+    }
 }
