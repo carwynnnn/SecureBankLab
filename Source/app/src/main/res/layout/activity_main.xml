@@ -26,20 +26,19 @@
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:background="@drawable/bg_circle_glass"
+                android:contentDescription="Logo SecureBank"
                 android:gravity="center"
-                android:text="S"
-                android:textColor="#FFFFFF"
-                android:textSize="34sp"
-                android:textStyle="bold" />
+                android:text="🛡️"
+                android:textSize="34sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:letterSpacing="0.18"
-                android:text="SECUREBANK"
+                android:letterSpacing="0.12"
+                android:text="SecureBank"
                 android:textColor="#FFFFFF"
-                android:textSize="24sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -98,6 +97,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:autofillHints="username"
                     android:background="@null"
                     android:hint="Tên đăng nhập"
                     android:imeOptions="actionNext"
@@ -130,6 +130,7 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:autofillHints="password"
                     android:background="@null"
                     android:hint="Mật khẩu"
                     android:imeOptions="actionDone"
@@ -146,6 +147,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:background="?android:attr/selectableItemBackground"
+                    android:contentDescription="Hiện hoặc ẩn mật khẩu"
                     android:gravity="center"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
@@ -155,37 +157,11 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <CheckBox
-                    android:id="@+id/cbRemember"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:buttonTint="@color/sb_green"
-                    android:text="Ghi nhớ đăng nhập"
-                    android:textColor="@color/sb_muted"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Quên mật khẩu?"
-                    android:textColor="@color/sb_green"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="20dp"
                 android:background="@drawable/bg_btn_primary"
                 android:text="ĐĂNG NHẬP"
                 android:textColor="#FFFFFF"
@@ -205,39 +181,18 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <LinearLayout
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <TextView
-                style="@style/SbLabel"
-                android:padding="8dp"
-                android:text="Hỗ trợ" />
-            <TextView
-                style="@style/SbLabel"
-                android:text="·" />
-            <TextView
-                style="@style/SbLabel"
-                android:padding="8dp"
-                android:text="Điều khoản" />
-            <TextView
-                style="@style/SbLabel"
-                android:text="·" />
-            <TextView
-                style="@style/SbLabel"
-                android:padding="8dp"
-                android:text="Chi nhánh" />
-        </LinearLayout>
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:layout_marginBottom="24dp"
             android:gravity="center"
-            android:text="SecureBank Lab · Phiên bản 1.0"
+            android:text="SecureBank · Phiên bản V1"
             android:textColor="#9AA8A3"
             android:textSize="11sp" />
     </LinearLayout>

@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.securebank"
+    namespace = "com.lab.securebank"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.securebank"
+        applicationId = "com.lab.securebank"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -1,4 +1,4 @@
-package com.example.securebank;
+package com.lab.securebank;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,11 +8,12 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.securebank.utils.AppConfig;
-import com.example.securebank.utils.UiUtil;
+import com.lab.securebank.service.BankService;
+import com.lab.securebank.utils.UiUtil;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -56,17 +57,24 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void attemptLogin() {
-        String user = etUser.getText().toString().trim();
-        String pass = etPass.getText().toString();
+        String username = etUser.getText().toString().trim();
+        String password = etPass.getText().toString();
 
-        if (user.isEmpty() || pass.isEmpty()) {
-            showError("Vui lòng nhập đầy đủ thông tin đăng nhập");
+        if (username.isEmpty()) {
+            showError("Vui lòng nhập tên đăng nhập");
+            etUser.requestFocus();
             return;
         }
-        if (AppConfig.DEMO_USER.equals(user) && AppConfig.DEMO_PASS.equals(pass)) {
+        if (password.isEmpty()) {
+            showError("Vui lòng nhập mật khẩu");
+            etPass.requestFocus();
+            return;
+        }
+        if (BankService.getInstance().login(username, password)) {
             tvError.setVisibility(View.GONE);
-            etPass.setText("");
+            Toast.makeText(this, "Đăng nhập thành công", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(this, DashboardActivity.class));
+            finish();
         } else {
             showError("Tên đăng nhập hoặc mật khẩu không đúng");
         }

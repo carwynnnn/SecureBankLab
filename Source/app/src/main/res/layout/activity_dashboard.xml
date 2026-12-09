@@ -22,54 +22,60 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_header"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
+                android:orientation="vertical"
                 android:paddingStart="20dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="20dp"
                 android:paddingBottom="96dp">
 
                 <TextView
-                    android:layout_width="46dp"
-                    android:layout_height="46dp"
-                    android:background="@drawable/bg_circle_glass"
-                    android:gravity="center"
-                    android:text="A"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="🛡️ SecureBank"
                     android:textColor="#FFFFFF"
-                    android:textSize="18sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Xin chào,"
-                        android:textColor="#CCFFFFFF"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/tvGreeting"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Nguyễn Văn An"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_circle_glass"
+                        android:gravity="center"
+                        android:text="D"
                         android:textColor="#FFFFFF"
                         android:textSize="18sp"
                         android:textStyle="bold" />
-                </LinearLayout>
 
-                <TextView
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_circle_glass"
-                    android:gravity="center"
-                    android:text="🔔"
-                    android:textSize="18sp" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Xin chào,"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvGreeting"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#FFFFFF"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -93,7 +99,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Tổng số dư"
+                        android:text="Số dư khả dụng"
                         android:textColor="@color/sb_muted"
                         android:textSize="13sp" />
 
@@ -102,10 +108,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="?android:attr/selectableItemBackground"
-                        android:padding="4dp"
+                        android:contentDescription="Ẩn hoặc hiện số dư"
+                        android:padding="6dp"
                         android:text="Ẩn"
                         android:textColor="@color/sb_green"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -114,54 +121,72 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="0 đ"
                     android:textColor="@color/sb_text"
-                    android:textSize="32sp"
+                    android:textSize="30sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvAccount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Tài khoản thanh toán · •••• 0001"
                     android:textColor="@color/sb_muted"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/sb_border" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvScore"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_chip"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="Điểm"
-                        android:textColor="@color/sb_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/SbLabel" android:text="Security Score" />
+                        <TextView
+                            android:id="@+id/tvScore"
+                            style="@style/SbInfoValue"
+                            android:textColor="@color/sb_green" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvStatus"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_chip"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="Trạng thái"
-                        android:textColor="@color/sb_green"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/SbLabel" android:text="App Status" />
+                        <TextView
+                            android:id="@+id/tvStatus"
+                            style="@style/SbInfoValue" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/SbLabel" android:text="App Version" />
+                        <TextView
+                            android:id="@+id/tvVersion"
+                            style="@style/SbInfoValue" />
+                    </LinearLayout>
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="* Security Score là giá trị mô phỏng."
+                    android:textColor="@color/sb_muted"
+                    android:textSize="11sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -175,74 +200,25 @@
                 android:padding="10dp">
 
                 <LinearLayout
-                    android:id="@+id/btnTransaction"
+                    android:id="@+id/btnTransfer"
                     style="@style/SbQuick">
                     <TextView style="@style/SbQuickIcon" android:text="💸" />
-                    <TextView style="@style/SbQuickLabel" android:text="Chuyển tiền" />
+                    <TextView style="@style/SbQuickLabel" android:text="Transfer" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/btnTopup"
+                    android:id="@+id/btnHistory"
                     style="@style/SbQuick">
-                    <TextView style="@style/SbQuickIcon" android:text="📱" />
-                    <TextView style="@style/SbQuickLabel" android:text="Nạp ĐT" />
+                    <TextView style="@style/SbQuickIcon" android:text="🧾" />
+                    <TextView style="@style/SbQuickLabel" android:text="History" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/btnBill"
+                    android:id="@+id/btnSecurity"
                     style="@style/SbQuick">
-                    <TextView style="@style/SbQuickIcon" android:text="💡" />
-                    <TextView style="@style/SbQuickLabel" android:text="Hóa đơn" />
+                    <TextView style="@style/SbQuickIcon" android:text="🛡️" />
+                    <TextView style="@style/SbQuickLabel" android:text="Security" />
                 </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/btnAccount"
-                    style="@style/SbQuick">
-                    <TextView style="@style/SbQuickIcon" android:text="💳" />
-                    <TextView style="@style/SbQuickLabel" android:text="Tài khoản" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_banner"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="18dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Bảo vệ tài khoản của bạn"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Không chia sẻ mã OTP và mật khẩu cho bất kỳ ai."
-                        android:textColor="#CCFFFFFF"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="🛡️"
-                    android:textSize="34sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -267,6 +243,7 @@
                     android:id="@+id/tvSeeAll"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:padding="4dp"
                     android:text="Xem tất cả"
                     android:textColor="@color/sb_green"
                     android:textSize="13sp"
@@ -279,18 +256,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginBottom="20dp"
                 android:orientation="vertical" />
 
-            <TextView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:gravity="center"
-                android:padding="14dp"
-                android:text="Đăng xuất"
+                android:layout_height="50dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_input"
+                android:text="LOGOUT"
                 android:textColor="@color/sb_red"
                 android:textSize="14sp"
                 android:textStyle="bold" />

@@ -33,6 +33,7 @@
                     android:layout_width="42dp"
                     android:layout_height="42dp"
                     android:background="@drawable/bg_circle_glass"
+                    android:contentDescription="Quay lại"
                     android:gravity="center"
                     android:text="←"
                     android:textColor="#FFFFFF"
@@ -44,7 +45,7 @@
                     android:layout_marginEnd="42dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="Security Center"
+                    android:text="Security"
                     android:textColor="#FFFFFF"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -53,9 +54,9 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="Trạng thái các lớp bảo vệ của ứng dụng"
+                android:text="Trạng thái bảo mật mô phỏng của SecureBank V1"
                 android:textColor="#CCFFFFFF"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -75,41 +76,54 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
-                <TextView
-                    style="@style/SbLabel"
+
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="Mức độ bảo mật" />
-                <TextView
-                    android:id="@+id/tvLevel"
-                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="THẤP"
-                    android:textColor="@color/sb_red"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView style="@style/SbLabel" android:text="Security Score" />
+                    <TextView
+                        android:id="@+id/tvScore"
+                        style="@style/SbInfoValue"
+                        android:textColor="@color/sb_green"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView style="@style/SbLabel" android:text="Application Status" />
+                    <TextView
+                        android:id="@+id/tvAppStatus"
+                        style="@style/SbInfoValue"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.7"
+                    android:orientation="vertical">
+                    <TextView style="@style/SbLabel" android:text="Version" />
+                    <TextView
+                        android:id="@+id/tvVersion"
+                        style="@style/SbInfoValue"
+                        android:textSize="18sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
-                android:id="@+id/tvCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="0/4 lớp bảo vệ đang bật"
-                android:textColor="@color/sb_text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:id="@+id/tvRating"
+                style="@style/SbLabel"
+                android:layout_marginTop="12dp" />
 
-            <ProgressBar
-                android:id="@+id/pbLevel"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="12dp"
-                android:max="4"
-                android:progress="0"
-                android:progressBackgroundTint="@color/sb_border"
-                android:progressTint="@color/sb_green" />
+            <TextView
+                style="@style/SbLabel"
+                android:layout_marginTop="4dp"
+                android:text="* Security Score là điểm minh họa, không phải đánh giá kỹ thuật thực tế." />
         </LinearLayout>
 
         <LinearLayout
@@ -119,12 +133,37 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="14dp"
             android:layout_marginEnd="20dp"
-            android:layout_marginBottom="24dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
             android:paddingStart="16dp"
             android:paddingTop="6dp"
             android:paddingEnd="16dp"
             android:paddingBottom="6dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_chip"
+            android:padding="14dp"
+            android:text="Các trạng thái trên là mô phỏng của phiên bản V1, không phải kết quả kiểm tra bảo mật tự động."
+            android:textColor="@color/sb_green_dark"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnHome"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_btn_outline"
+            android:text="QUAY LẠI TRANG CHỦ"
+            android:textColor="@color/sb_green"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </ScrollView>
